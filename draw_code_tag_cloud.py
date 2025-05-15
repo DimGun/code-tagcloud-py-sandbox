@@ -2,6 +2,7 @@ from functools import partial
 from pygments.lexers.jvm import JavaLexer, KotlinLexer
 from pygments.lexers.dotnet import CSharpLexer
 from pygments.lexers.javascript import TypeScriptLexer
+from pygments.lexers.python import PythonLexer
 from pygments.token import Token
 
 from draw_tag_cloud import draw_tag_cloud
@@ -69,6 +70,14 @@ def draw_js_tag_cloud(folder: str, token_types: set, exclude_tags: set, show: bo
         folder,
         '/**/*.js',
         partial(extract_code_tags, TypeScriptLexer(), token_types, exclude_tags),
+        show)
+
+
+def draw_python_tag_cloud(folder: str, token_types: set, exclude_tags: set, show: bool) -> None:
+    _draw_code_tag_cloud(
+        folder,
+        '/**/*.py',
+        partial(extract_code_tags, PythonLexer(), token_types, exclude_tags),
         show)
 
 

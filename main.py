@@ -12,7 +12,7 @@ import os
 import argparse
 
 from draw_code_tag_cloud import draw_java_tag_cloud, name_cloud, type_cloud, behavior_cloud, all_cloud, \
-    draw_csharp_tag_cloud, draw_kotlin_tag_cloud, draw_js_tag_cloud, draw_ts_tag_cloud
+    draw_csharp_tag_cloud, draw_kotlin_tag_cloud, draw_js_tag_cloud, draw_ts_tag_cloud, draw_python_tag_cloud
 
 
 def main(folder: str, code_type: str, cloud_type: str, exclude_tags: list[str]):
@@ -44,6 +44,8 @@ def main(folder: str, code_type: str, cloud_type: str, exclude_tags: list[str]):
         draw_js_tag_cloud(folder, token_types, set(exclude_tags), True)
     elif code_type == "ts":
         draw_ts_tag_cloud(folder, token_types, set(exclude_tags), True)
+    elif code_type == "python":
+        draw_python_tag_cloud(folder, token_types, set(exclude_tags), True)
     else:
         print(f"Code type {code_type} not recognized. Defaulting to java.")
         draw_java_tag_cloud(folder, token_types, set(exclude_tags), True)
@@ -58,7 +60,7 @@ if __name__ == "__main__":
                         type=str,
                         help='the folder to parse')
     parser.add_argument('code_type',
-                        choices=['java', 'kotlin', 'csharp', 'js', 'ts'],
+                        choices=['java', 'kotlin', 'csharp', 'js', 'ts', 'python'],
                         help='the type of the code to parse')
     parser.add_argument('syntax_type',
                         choices=['all', 'name', 'type', 'behavior'],
